@@ -3,7 +3,8 @@ tags:
   - bot
   - backtest
   - plan
-status: v0-agreed
+status: v0-frozen
+updated: 2026-12-07
 ---
 > Phase 1 plan: backtest [[RSI 2 Mountains]] (now **2 hills**) on technicals only. News comes later, see [[Strategy Engine on News]].
 > Goal: a yes/no answer to "does this pattern have an edge on XAUUSD after costs?"
@@ -12,9 +13,10 @@ status: v0-agreed
 ## 1. Scope
 **In**
 - XAUUSD only (EURUSD later, as a robustness check)
-- Timeframe is an input: the bot resamples M1 data to whatever timeframe it's given
+- Timeframe is an input: the bot resamples M1 bars (built from the 10 s data) to whatever timeframe it's given. The 10 s bars are kept for fills (§4)
 - Technical rules only. Same rules for long and short (mirror image)
 - Costs from a **broker-neutral cost profile**: spread, slippage, commission, swap. Changing broker = changing the profile, no code change
+- Software runs on **any OS** (mostly Linux servers). No Windows-only or MetaTrader dependency
 
 **Out (not part of this plan)**
 - News, sentiment, volume, regime filters
@@ -53,8 +55,25 @@ All decisions are made on **closed bars only** and fills happen on the **next ba
 - To be tested both **on and off**
 
 ### SMA-50 exhaustion filter
-- Optional; **off** in the baseline
-- Definition still pending (see Open questions)
+- **Off in v0** (your call); added later as a variation, to see if it has an impact
+- **Your idea (confirmed 2026-12-07):** a trend doesn't move in a straight line. The SMA-50 moves, goes flat or dips slightly while price moves sideways, then moves again. Each sideways stretch is a **step**. "4 up" = SMA-50 in an uptrend that has already had **4 steps**: the trend is tired, so it **allows a short**. "4 down" is the mirror, for longs
+- **Mechanical version (draft numbers, checked on charts before it's switched on):** shown for an uptrend; a downtrend is the mirror
+  - **SMA slope** = (SMA now − SMA `slope_len` bars ago) ÷ ATR. It's in ATR so "flat" means the same in 2015 and 2026
+  - A bar is **moving up** if slope ≥ `flat_tol`. Anything below that (flat **or dipping**) is a **pause**
+  - A **step** = at least `min_flat` pause bars in a row, with the SMA moving up before and after it
+  - **Dip vs trend change:** the uptrend survives a dip as long as the SMA stays within `trend_break` × ATR of its highest value in this trend. If it falls further, the uptrend is over and the step count resets to 0
+  - **Filter for shorts:** the uptrend has ≥ `n_steps` steps when the trigger fires. Longs: the mirror
+
+| Param | Draft default | Sweep later |
+|---|---|---|
+| `slope_len` | 5 bars | 3, 5, 10 |
+| `flat_tol` | 0.1 ATR | 0.05, 0.1, 0.2 |
+| `min_flat` | 5 bars | 3, 5, 10 |
+| `n_steps` | 4 | 2, 3, 4, 5 |
+| `trend_break` | 1.0 ATR | 0.5, 1.0, 2.0 |
+
+- **Before using it:** plot 30 trends with the detected steps marked, and you check that the bot counts steps the way you do (same ≥ 80% rule as §5). Fix the definition on charts, before looking at P&L
+- Turning it on is a **try** under §7.1, and so is each sweep value
 
 ### Exits (whichever hits first)
 1. **RSI exit (main exit):** a bar closes with RSI ≤ `rsi_exit` (40) → close at the next bar's open, **whatever the price**. Trades are taken even when there's no S/R target. How a live bot would carry out this exit is out of scope
@@ -65,11 +84,11 @@ A stop is still needed: without one, a trade's loss has no limit, so 1R can't be
 - **If there's an S/R target:** stop distance = **0.5 × distance to the target** (your 2:1 rule)
 - **If there's no S/R target:** stop = Hill 2's price high + `sl_atr` × ATR (0.5)
 - Every trade is tagged with which stop it used, and results are reported **separately for each stop type**
-- Guard: if the stop distance is < `min_sl_atr × ATR` or < 3 × spread → **no trade** (too tight, it would just get hit by noise)
+- Guard: if the stop distance is < `min_sl_atr × ATR` or < 3 × spread (the real spread at the signal bar's close) → **no trade** (too tight, it would just get hit by noise)
 - Variant to test later: the Hill 2 stop on every trade
 
 ### Time stop
-- Exit at the close if neither stop nor target is hit within `max_hold` bars
+- Exit at the close of bar `max_hold` if neither stop nor target was hit. It's a market order, so it gets the market-exit slippage (§4.1)
 
 ### Trade management
 - One position at a time; ignore new patterns while in a trade
@@ -131,22 +150,22 @@ A stop is still needed: without one, a trade's loss has no limit, so 1R can't be
 
 ## 4. Costs model
 All costs come from one **cost profile** in the config. v0 uses a generic profile; a real broker's numbers replace it later.
-- **Spread:** the **real spread at the moment of each fill**, from the 10 s data (supersedes the constant-spread decision of 2026-12-02). Must still pass at **2× spread** (run at slippage S2, not stacked with S3). Dukascopy's spread is a stand-in for the broker's; the 2× test covers the difference
+- **Spread:** the **real spread at the moment of each fill**, from the 10 s data. Must still pass at **2× spread** (run at slippage S2, not stacked with S3). Dukascopy's spread is a stand-in for the broker's; the 2× test covers the difference
 - **Commission:** profile value, 0 in the generic profile. Raw-spread accounts usually charge one; it goes in here when the broker is known
-- **Slippage:** the scenario table below (§4.1), agreed 2026-12-07
-- **Gaps (not optional):** if price gaps through a stop → fill at the price after the gap, not at the stop price. With 10 s data we find the first 10 s bar where the stop was crossed (on the **ask** for shorts, the **bid** for longs). If that bar *opened* beyond the stop, price jumped → fill at its open. Otherwise fill at the stop. Scenario slippage is added on top in both cases. Example: short, stop 4,420, news jumps price from 4,415 to 4,424 → fill at 4,424, not 4,420. This is fill realism, not broker slippage, so it stays whatever we decide about slippage
+- **Slippage:** scenarios in §4.1
+- **Gaps (not optional):** if price gaps through a stop → fill at the price after the gap, not at the stop price. With 10 s data we find the first 10 s bar where the stop was crossed (on the **ask** for shorts, the **bid** for longs). If that bar *opened* beyond the stop, price jumped → fill at its open. Otherwise fill at the stop. Scenario slippage is added on top in both cases. Example: short, stop 4,420, news jumps price from 4,415 to 4,424 → fill at 4,424, not 4,420. This is fill realism, not broker slippage, so it's on in **every** scenario, S0 included
 - **Stop and target in the same bar:** see §2 Trade management (10 s data decides; the old "stop first" rule is run as a check)
 - **Limit of 10 s data:** the order of prices inside one 10 s bar is still unknown. That leftover uncertainty is small
 - **Swap:** profile value, 0 in the generic profile. Report how many trades are held past rollover; if it's a large share, add a swap estimate before the holdout
 - **Bid and ask:** shorts sell at the bid and buy back at the ask; longs the opposite. Signals and indicators use bid prices. A limit target only fills if the ask (shorts) or bid (longs) reaches it
 
-### 4.1 Slippage scenarios (agreed 2026-12-07)
+### 4.1 Slippage scenarios
 Per-broker gold slippage numbers mostly don't exist in public. Saxo publishes monthly gold figures; FXCM publishes figures for all instruments together; Pepperstone, XM and IC Markets only publish speed claims. So the matrix is built from **scenarios**, not brokers. Slippage is always against us, in ATR, because it comes from price moving while the order travels.
 
 | Scenario | Entry (market) | RSI / time exit (market) | Stop | Limit target | Based on |
 |---|---|---|---|---|---|
 | S0 Zero | 0 | 0 | 0 | 0 | Upper bound, information only |
-| S1 Good | 0.01 | 0.01 | 0.03 | 0 | Saxo gold, Jul–Oct 2026: market orders ≈ 0 net, stops slip in ~75% of cases by ~6 pips net |
+| S1 Good | 0.01 | 0.01 | 0.03 | 0 | Saxo gold, Jul–Oct 2026: market orders ≈ 0 net, stops slip in ~75% of cases by ~6 pips net (Saxo doesn't state its gold pip size, so this is a rough guide) |
 | S2 Typical | 0.03 | 0.03 | 0.05 | 0 | Our 2026 1-second data: price moves a median 0.02–0.03 ATR in the 1–2 s after a bar opens |
 | S3 Bad | 0.10 | 0.10 | 0.15 | 0 | Same data, the worst 1 bar in 10 (≈0.08–0.10 ATR); news, slow broker, dealing desk |
 
@@ -165,7 +184,7 @@ This is exact, not an estimate: one-position-at-a-time and lot sizing (based on 
 
 **3. Pass rule.** §7 must hold at **S2** (the normal case). Expectancy must stay **> 0 at S3** (stress: slow broker, news fills; we don't ask for the full pass there, only that it doesn't lose money). S0 always flatters the strategy, so it's reported but never used for a decision. The 2× spread test runs at S2, so worst cases aren't stacked.
 
-- **When a broker is chosen:** measure its real slippage (a demo account logging requested vs filled prices) and pick the matching row. That needs trade placement, so it belongs to the separate execution plan, not this one
+**4. When a broker is chosen.** Measure its real slippage (a demo account logging requested vs filled prices) and pick the matching row. That needs trade placement, so it belongs to the separate execution plan, not this one
 
 ## 5. How the examples are used
 Your screenshots aren't test data; they're there so we read the pattern the same way. After the detector is built:
@@ -197,21 +216,43 @@ Your screenshots aren't test data; they're there so we read the pattern the same
 - How each trade ended: S/R target / RSI exit / stop / time stop
 
 ## 7. Pass / fail (agree BEFORE running)
-The strategy is "real" only if **all** of these hold:
-All criteria are measured with **real spread + slippage scenario S2** (§4.1). Extra checks: expectancy > 0 at **S3**, and the full pass still holds at **2× spread**.
+All criteria are measured with **real spread + slippage scenario S2** (§4.1). The strategy is "real" only if **all** of these hold:
 - [ ] ≥ 100 trades across development + validation, and ≥ 30 in the holdout
-- [ ] Expectancy after costs ≥ +0.10R, with t-stat ≥ 2 (development + validation)
+- [ ] Expectancy after costs ≥ +0.10R, with t-stat ≥ **the bar for the number of tries so far** (§7.1; 2.0 only for a first try) (development + validation)
 - [ ] Profit factor ≥ 1.3
 - [ ] Beats the random-entry baseline at the 95th percentile
 - [ ] Beats the 1-hill baseline
 - [ ] Positive in ≥ 60% of calendar years
 - [ ] Holdout expectancy > 0
 - [ ] Neighbouring parameter values are also positive (no isolated lucky spike)
+- [ ] Still passes everything above at **2× spread** (with S2 slippage)
+- [ ] Expectancy > 0 at slippage **S3**
 
 If it fails → drop it or rethink it; **don't tune until it passes**.
 
+### 7.1 Research rules
+Trial and error is how research works; failing fast is good. The risk is specific: try enough variations on the same data and one will look good **by luck**. Each try is a lottery ticket. These rules keep the results honest. Every run is recorded in [[Experiment Log - RSI 2 Hills]].
+
+1. **Hypothesis first.** Write what you expect and why *before* running. It stops us explaining a lucky result afterwards
+2. **Log every run, failures included.** Date, what changed, result. The number of tries matters as much as the best result
+3. **The bar rises with the tries.** The t-stat needed for a pass depends on how many tries have been counted (rough Bonferroni correction):
+
+| Tries counted | t-stat needed |
+|---|---|
+| 1 | 2.0 |
+| 2–10 | 2.5 |
+| 11–50 | 3.0 |
+| over 50 | stop and rethink the idea |
+
+   Be aware: the plan itself already uses about **28 tries** (3 timeframes + ~25 cells in the one-at-a-time sweep). So the realistic bar for the final answer is **t ≥ 3.0**. The plateau rule (§2) helps, but it doesn't remove the count
+4. **Data roles are fixed.** Experiment freely on **development** (2015–2021) only. **Validation** (2022–2023) is for checking, small tweaks only. **Holdout** (2024–2026) is run **once**, at the end. Looking at it "just to see" uses it up, and then there's no honest test left
+5. **Charts, not profits.** A change that comes from "these trades look wrong on the chart" is free. A change that comes from "this made more money" is a try and counts under rule 3
+6. **Failures stay in the log.** A failed variation is evidence about what doesn't work. Rows are never deleted
+
 ## 8. Account simulation (after it passes)
 - Starting balance $100, risk per trade 10% of $100 = $10 = 1% of the notional $1,000 account
+- Uses the trade results at **S2** slippage
+- **Known issue:** a stop of about 1 ATR on M30 was about **$13 per oz in 2026** (vs ~$2 in 2015). If 0.01 lot = 1 oz, the smallest trade already risks more than $10, so **most 2026 trades get skipped**. Decision: keep $10 for now and report **skipped trades by year**. Options to test later as variations: an account where 0.01 lot < 1 oz (micro/cent), a higher risk or balance, a smaller timeframe
 - Lot sizing is constrained by the cost profile's minimum lot (0.01 at most retail brokers). Trades where 0.01 lot already risks more than the allowed amount are **skipped and counted**
 - Report:
   - probability of losing 50% / 100% of the $100 (Monte Carlo on the trade results in R)
@@ -220,11 +261,11 @@ If it fails → drop it or rethink it; **don't tune until it passes**.
 ## 9. Build steps
 | #   | Step                                                                                     | Output                     |
 | --- | ---------------------------------------------------------------------------------------- | -------------------------- |
-| M0  | Sign off this spec + answer the open questions                                           | Frozen v0 rules            |
-| M1  | Data pipeline: Dukascopy download → clean → M1 parquet → resample to the given timeframe | `data/`                    |
-| M2  | Indicators + checking RSI against TradingView                                            | Tests pass                 |
+| M0  | Sign off this spec + answer the open questions                                           | Frozen v0 rules. ✅ 2026-12-07 (all open questions closed) |
+| M1  | Data pipeline: Dukascopy CSV export (by you) → clean → 10 s + M1 parquet per year → resample to the given timeframe | `data/`. 🟡 Per-year parquet built 2026-12-07; still to do: one loader that joins all years |
+| M2  | Indicators + checking RSI against TradingView                                            | Tests pass. 🟡 RSI/ATR/SMA written, textbook tests pass; still to do: pivots, and a TradingView comparison (needs one RSI export from you) |
 | M3  | Hill/pattern detector + chart plots                                                      | 30 charts for you to label |
-| M4  | Backtester: event-driven, costs from the cost profile, R accounting                      | Trade log CSV              |
+| M4  | Backtester: event-driven, 10 s fills, costs from the cost profile, R accounting           | Trade log CSV + S0–S3 re-pricing + breakeven slippage |
 | M5  | Baseline run on development data, all 3 timeframes, plus both baselines                  | Report                     |
 | M6  | One-at-a-time sweep + validation                                                         | Report                     |
 | M7  | Holdout run (once) → decision                                                            | Go / No-go                 |
@@ -234,39 +275,52 @@ If it fails → drop it or rethink it; **don't tune until it passes**.
 **Code layout (proposed)**
 ```
 forex-bot/
-  configs/rsi_2hills.yaml     # all params above
-  src/data.py                 # download, clean, resample
-  src/indicators.py           # RSI (Wilder), ATR, SMA, pivots
-  src/detector.py             # hill + pattern state machine
-  src/backtest.py             # bar-by-bar engine, fills, costs
-  src/report.py               # metrics, baselines, plots
-  tests/                      # indicator parity, synthetic-RSI detector tests
+  configs/rsi_2hills.yaml          # strategy params + cost profile + slippage scenarios
+  scripts/build_bidask_10s.py      # Dukascopy bid+ask CSV -> 10 s + M1 parquet (exists)
+  src/forex_bot/data.py            # load, clean, resample (exists)
+  src/forex_bot/indicators.py      # RSI (Wilder), ATR, SMA (exist); pivots (to do)
+  src/forex_bot/detector.py        # hill + pattern state machine
+  src/forex_bot/backtest.py        # bar-by-bar engine, 10 s fills, costs
+  src/forex_bot/report.py          # metrics, baselines, slippage scenarios, plots
+  tests/                           # indicator parity, synthetic-RSI detector tests
   data/ (gitignored)
 ```
 
 ## 10. Decisions
-| Date       | Decision                                                                                                                                       |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-11-29 | The RSI 40/60 exit closes the trade whatever the price; trades are allowed without an S/R target. How a live bot carries out this exit → later |
-| 2026-11-29 | Code lives in a separate repo: `~/IdeaProjects/forex-bot`                                                                                      |
-| 2026-11-29 | ~~Account: XM Ultra Low, 0.01 lots~~ (superseded 2026-12-07)                                                                                   |
-| 2026-11-29 | Pass criteria (§7) and parameter defaults accepted as-is; to be researched later                                                               |
-| 2026-12-01 | (superseded 2026-12-07) Research data = **M1 bid + ask OHLC** (Dukascopy). 1-second data isn't needed; the 2026 1s set is kept only to check fills (M1 vs 1s give the same trades). 2026 is **holdout**: used for counting setups and costs only, never for tuning |
-| 2026-12-01 | (superseded 2026-12-07) Dukascopy blocks automated downloads (bot protection). History comes from **HistData.com M1, bid only**. Its timestamps follow New York local time *with* daylight saving (not fixed EST as its docs say). Spread is modelled from the Dukascopy 2026 1s data by hour of day; the strategy must still pass at **2× spread** |
-| 2026-12-02 | (superseded 2026-12-07) **v0 cost model = constant XM average spread** (no per-bar spread). 2026 data shows entries don't happen at wider-than-normal spreads (M30: median $0.68 at entries vs $0.68 overall). For old years, run **two versions**: (a) flat $ spread, (b) spread scaled to the gold price. Passes both → spread doesn't decide anything, no more data needed. Passes only (b) → get real spread samples for old years |
-| 2026-12-07 | **Broker not decided** (XM dropped as a given; Pepperstone is the front-runner because of its API). The broker is only a cost profile in this plan |
+| Date | Decision |
+|---|---|
+| 2026-11-29 | The RSI 40/60 exit closes the trade whatever the price; trades are allowed without an S/R target. How a live bot carries out this exit → separate execution plan |
+| 2026-11-29 | Code lives in a separate repo: `~/IdeaProjects/forex-bot` |
+| 2026-11-29 | Pass criteria (§7) and parameter defaults accepted as-is; to be researched later |
+| 2026-12-07 | **Broker not decided** (Pepperstone is the front-runner because of its API). In this plan the broker is only a cost profile |
 | 2026-12-07 | **This plan only tests the strategy.** No trade placement, broker API, MT5, demo or live code. That's a separate plan, only after a Go at M7 |
-| 2026-12-07 | **Data = Dukascopy 10 s bid + ask, 2015-01-01 → 2026-12-02** (supplied by you, in `~/XAUUSD`). Spread is now the **real spread at each fill**, for every year. The HistData and constant-spread decisions above no longer apply. 2026 is still holdout |
+| 2026-12-07 | Software runs on any OS, mostly Linux servers; no MetaTrader/Windows dependency |
+| 2026-12-07 | **Data = Dukascopy 10 s bid + ask, 2015-01-01 → 2026-12-02** (supplied by you, in `~/XAUUSD`). Spread = **real spread at each fill**, every year. 2026 is holdout |
 | 2026-12-07 | **Slippage = 4 scenarios in ATR** (S0 zero / S1 good / S2 typical / S3 bad, §4.1). Backtest runs once; scenarios re-price the trade log. **Pass at S2, expectancy > 0 at S3**; 2× spread test at S2. Report breakeven slippage overall and by year |
-| 2026-12-07 | **Fills use the 10 s data:** stop gaps filled at the price after the jump; stop-vs-target in the same bar decided by 10 s order ("stop first" only inside one 10 s bar). The old "always stop first" rule is run as a check |
+| 2026-12-07 | **Fills use the 10 s data:** stop gaps filled at the price after the jump; stop vs target in the same bar decided by 10 s order ("stop first" only inside one 10 s bar). The old "always stop first" rule is run as a check |
+| 2026-12-07 | **Risk stays $10 per trade** in the account simulation. Skipped trades are counted and reported by year; other sizing options tested later |
+| 2026-12-07 | **Research rules (§7.1) + [[Experiment Log - RSI 2 Hills]]**: hypothesis first, every run logged, t-stat bar rises with the number of tries (2.0 → 2.5 → 3.0), holdout once |
+| 2026-12-07 | **SMA-50 exhaustion = counting steps** (flat or slightly dipping stretches of the SMA-50 inside a trend); 4 steps up → allows shorts. Off in v0; rules in §2, checked on 30 charts before it's switched on |
+
+> [!note]- Superseded decisions (kept for history)
+> | Date | Decision | Replaced by |
+> |---|---|---|
+> | 2026-11-29 | Account: XM Ultra Low, 0.01 lots | 2026-12-07: broker not decided |
+> | 2026-12-01 | Research data = M1 bid + ask OHLC (Dukascopy); 1 s data only to check fills | 2026-12-07: 10 s bid + ask, all years |
+> | 2026-12-01 | Dukascopy blocks automated downloads, so history from HistData.com M1, bid only (New York time with DST); spread modelled from 2026 1 s data by hour | 2026-12-07: you exported Dukascopy 10 s data |
+> | 2026-12-02 | v0 cost model = constant XM average spread; run flat-$ and price-scaled versions for old years | 2026-12-07: real spread at each fill |
 
 ## 11. Open questions
-1. **SMA-50 "exhausted (4 up or down)"**: which one? (Doesn't block anything: it's off in the baseline)
-	- (a) 4+ closes in a row above SMA-50
-	- (b) SMA-50 sloping up for 4+ bars
-	- (c) price is ≥ N × ATR away from SMA-50
-Answer - SMA-50 exhausted is just a term, I use to represent the fall of the SMA in a up or down trend. For example when SMA goes down it does not go down like straight line, it falls then line go somewhat straight then it falls again then after price stabilises. I am counting how many straight line (price sideways). 4 up means SMA is up trend, and there are 4 sideways price movement. 
-Note - For first iteration I do not want it to be included, but we can add it later so that we can if it has impact or not. 
-2. ~~**Mac + MT5:**~~ Closed 2026-12-07: no trading platform in this plan. Original question: the official `MetaTrader5` Python package is **Windows-only**. For the XM check we can export CSVs from the MT5 terminal. For the demo (Phase 5) we'll need a Windows VM/VPS or a different route.
-Answer - We are not relying on MetaTrader or widows, thats an engineering thing. Our software should be able to run on any machine (mostly linux - servers are on this thats why). Account  XM.
-3. ~~**Slippage: in or out, and how much?**~~ Closed 2026-12-07: in, as the 4 scenarios in §4.1, with the pass rule "pass at S2, positive at S3". See Decisions.
+None right now.
+
+> [!note]- Answered questions (archive)
+> **1. SMA-50 "exhausted (4 up or down)": which one?** Options were (a) 4+ closes in a row above SMA-50, (b) SMA-50 sloping up for 4+ bars, (c) price ≥ N × ATR from SMA-50.
+> *Your answer:* SMA-50 exhausted is just a term, I use to represent the fall of the SMA in a up or down trend. For example when SMA goes down it does not go down like straight line, it falls then line go somewhat straight then it falls again then after price stabilises. I am counting how many straight line (price sideways). 4 up means SMA is up trend, and there are 4 sideways price movement. For first iteration I do not want it to be included, but we can add it later so that we can if it has impact or not.
+> *Follow-up (2026-12-07):* 4 steps up allows shorts: yes. A slight dip still counts as a step: yes. → Rules in §2.
+>
+> **2. Mac + MT5:** the official `MetaTrader5` Python package is Windows-only.
+> *Your answer:* We are not relying on MetaTrader or windows, thats an engineering thing. Our software should be able to run on any machine (mostly linux - servers are on this thats why).
+>
+> **3. Slippage: in or out?** → In, as 4 scenarios (§4.1). Pass at S2, positive at S3.
+>
+> **4. Position size vs the $10 risk** (0.01 lot of 1 oz risks ~$13 on a 2026 M30 stop) → keep $10 for now, report skipped trades by year (§8).
