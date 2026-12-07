@@ -1,4 +1,7 @@
 [
+  "terminal",
+  "obsidian-excalidraw-plugin",
+  "flexplorer",
   "obsidian-git",
-  "obsidian-excalidraw-plugin"
+  "git-graph"
 ]

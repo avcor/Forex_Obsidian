@@ -1,0 +1,719 @@
+{
+  "items": {
+    "/": {
+      "isPinned": false,
+      "isHidden": false,
+      "sortOrder": "custom",
+      "customOrder": [
+        "Forex Books",
+        "Forex Bot",
+        "Forex Retest"
+      ]
+    },
+    "Forex Books": {
+      "isPinned": false,
+      "isHidden": false,
+      "sortOrder": "custom",
+      "customOrder": [
+        "The Market Never Sleep",
+        "The Micro-Structure of Foreign Exchange"
+      ]
+    },
+    "Forex Books/The Market Never Sleep": {
+      "isPinned": false,
+      "isHidden": false,
+      "sortOrder": "custom",
+      "customOrder": [
+        "Ch - 1 Let's Rock and Roll.md",
+        "Ch - 2 Stepping to the tune.md",
+        "Ch - 3 Getting in the Groove.md",
+        "Ch - 4 Land of the Rising Sun.md",
+        "Ch - 5 Land of Long Siesta.md",
+        "Ch - 6 The United States Steals the show.md",
+        "Ch - 7 Short-Term Strategies around the world.md",
+        "Ch - 8 Swing Trading Strategies across Time Zones.md",
+        "Ch - 9 Approaches to long-term trading.md",
+        "Ch - 10 Golden keys to unlocking the secrets of the financial markets.md",
+        "Ch - 11 Managing Risk in Global Market.md",
+        "Ch - 12 Consistency.md",
+        "Ch - 13 Preparing for the trading day.md",
+        "Ch - 14 Mind Over Matter.md",
+        "Ch - 15 You still have time to sleep.md",
+        "Ch - 16 So you want to be a trader.md",
+        "final.md",
+        "Untitled.canvas"
+      ]
+    },
+    "Forex Books/The Market Never Sleep/Ch - 1 Let's Rock and Roll.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199800,
+      "mtime": 1787312199800
+    },
+    "Forex Books/The Market Never Sleep/Ch - 11 Managing Risk in Global Market.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199801,
+      "mtime": 1787312199801
+    },
+    "Forex Books/The Market Never Sleep/Ch - 10 Golden keys to unlocking the secrets of the financial markets.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199800,
+      "mtime": 1787312199801
+    },
+    "Forex Books/The Market Never Sleep/Ch - 12 Consistency.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199801,
+      "mtime": 1787312199801
+    },
+    "Forex Books/The Market Never Sleep/Ch - 13 Preparing for the trading day.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199801,
+      "mtime": 1787312199801
+    },
+    "Forex Books/The Market Never Sleep/Ch - 14 Mind Over Matter.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199801,
+      "mtime": 1787312199801
+    },
+    "Forex Books/The Market Never Sleep/Ch - 15 You still have time to sleep.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199801,
+      "mtime": 1787312199801
+    },
+    "Forex Books/The Market Never Sleep/Ch - 16 So you want to be a trader.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199801,
+      "mtime": 1787312199801
+    },
+    "Forex Books/The Market Never Sleep/Ch - 2 Stepping to the tune.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199801,
+      "mtime": 1787312199801
+    },
+    "Forex Books/The Market Never Sleep/Ch - 3 Getting in the Groove.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199801,
+      "mtime": 1787312199801
+    },
+    "Forex Books/The Market Never Sleep/Ch - 4 Land of the Rising Sun.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199801,
+      "mtime": 1787312199801
+    },
+    "Forex Books/The Market Never Sleep/Ch - 5 Land of Long Siesta.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199801,
+      "mtime": 1787312199801
+    },
+    "Forex Books/The Market Never Sleep/Ch - 6 The United States Steals the show.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199801,
+      "mtime": 1787312199801
+    },
+    "Forex Books/The Market Never Sleep/Ch - 7 Short-Term Strategies around the world.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199801,
+      "mtime": 1787312199801
+    },
+    "Forex Books/The Market Never Sleep/Ch - 8 Swing Trading Strategies across Time Zones.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199801,
+      "mtime": 1787312199802
+    },
+    "Forex Books/The Market Never Sleep/Ch - 9 Approaches to long-term trading.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199802,
+      "mtime": 1787312199802
+    },
+    "Forex Books/The Market Never Sleep/Untitled.canvas": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199802,
+      "mtime": 1787312199802
+    },
+    "Forex Books/The Market Never Sleep/final.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199802,
+      "mtime": 1787312199802
+    },
+    "Forex Books/The Micro-Structure of Foreign Exchange": {
+      "isPinned": false,
+      "isHidden": false,
+      "sortOrder": "custom",
+      "customOrder": [
+        "1. Trading Volume, Asymmetric, Bid and Ask",
+        "_Intro.md"
+      ]
+    },
+    "Forex Books/The Micro-Structure of Foreign Exchange/1. Trading Volume, Asymmetric, Bid and Ask": {
+      "isPinned": false,
+      "isHidden": false,
+      "sortOrder": "custom",
+      "customOrder": [
+        "1.1 Literature Review.md",
+        "1.2 Data and Preliminary Evidence.md",
+        "1.3 Measuring Expectation.md",
+        "1.4 Computing Implied Volatilities.md",
+        "1.5 Empirical Results.md",
+        "1.6 Conclusion.md",
+        "formula.md"
+      ]
+    },
+    "Forex Books/The Micro-Structure of Foreign Exchange/1. Trading Volume, Asymmetric, Bid and Ask/1.1 Literature Review.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199802,
+      "mtime": 1787312199802
+    },
+    "Forex Books/The Micro-Structure of Foreign Exchange/1. Trading Volume, Asymmetric, Bid and Ask/1.2 Data and Preliminary Evidence.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199802,
+      "mtime": 1787312199802
+    },
+    "Forex Books/The Micro-Structure of Foreign Exchange/1. Trading Volume, Asymmetric, Bid and Ask/1.3 Measuring Expectation.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199802,
+      "mtime": 1787312199802
+    },
+    "Forex Books/The Micro-Structure of Foreign Exchange/1. Trading Volume, Asymmetric, Bid and Ask/1.4 Computing Implied Volatilities.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199802,
+      "mtime": 1787312199802
+    },
+    "Forex Books/The Micro-Structure of Foreign Exchange/1. Trading Volume, Asymmetric, Bid and Ask/1.5 Empirical Results.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199802,
+      "mtime": 1787312199802
+    },
+    "Forex Books/The Micro-Structure of Foreign Exchange/1. Trading Volume, Asymmetric, Bid and Ask/1.6 Conclusion.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199802,
+      "mtime": 1787312199802
+    },
+    "Forex Books/The Micro-Structure of Foreign Exchange/1. Trading Volume, Asymmetric, Bid and Ask/formula.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199802,
+      "mtime": 1787312199803
+    },
+    "Forex Books/The Micro-Structure of Foreign Exchange/_Intro.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199803,
+      "mtime": 1787312199803
+    },
+    "Forex Bot": {
+      "isPinned": false,
+      "isHidden": false,
+      "sortOrder": "custom",
+      "customOrder": [
+        "Backtest Plan - RSI 2 Hills.md",
+        "Bot News Crawler.md",
+        "Experiment Log - RSI 2 Hills.md",
+        "Strategy Engine on News.md"
+      ]
+    },
+    "Forex Bot/Backtest Plan - RSI 2 Hills.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1796636561045,
+      "mtime": 1796667180870
+    },
+    "Forex Bot/Bot News Crawler.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1795003127530,
+      "mtime": 1795077273352
+    },
+    "Forex Bot/Strategy Engine on News.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1795780209017,
+      "mtime": 1795954558792
+    },
+    "Forex Bot/Experiment Log - RSI 2 Hills.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1796666027591,
+      "mtime": 1796666027592
+    },
+    "Forex Retest": {
+      "isPinned": false,
+      "isHidden": false,
+      "sortOrder": "custom",
+      "customOrder": [
+        "_templates",
+        "Excalidraw",
+        "Images GBP USD",
+        "Images NZD CAD",
+        "Images USD JPY",
+        "Patterns",
+        "Trades GBP USD",
+        "Trades NZD CAD",
+        "Trades USD JPY"
+      ]
+    },
+    "Forex Retest/Excalidraw": {
+      "isPinned": false,
+      "isHidden": false,
+      "sortOrder": "custom",
+      "customOrder": [
+        "drawings",
+        "unknown"
+      ]
+    },
+    "Forex Retest/Excalidraw/drawings": {
+      "isPinned": false,
+      "isHidden": false,
+      "sortOrder": "custom",
+      "customOrder": [
+        "SMA-50 fall - side - fall.md"
+      ]
+    },
+    "Forex Retest/Excalidraw/drawings/SMA-50 fall - side - fall.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199831,
+      "mtime": 1787312199831
+    },
+    "Forex Retest/Excalidraw/unknown": {
+      "isPinned": false,
+      "isHidden": false,
+      "sortOrder": "custom",
+      "customOrder": [
+        "unknown_cup.md",
+        "unknown_N.md",
+        "unknown_RSI.md",
+        "unknown_sideways.md",
+        "unknown_sma.md",
+        "unknown_triangle.md"
+      ]
+    },
+    "Forex Retest/Excalidraw/unknown/unknown_N.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199831,
+      "mtime": 1795782132341
+    },
+    "Forex Retest/Excalidraw/unknown/unknown_RSI.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199832,
+      "mtime": 1795803558358
+    },
+    "Forex Retest/Excalidraw/unknown/unknown_cup.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199832,
+      "mtime": 1787312199832
+    },
+    "Forex Retest/Excalidraw/unknown/unknown_sideways.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199832,
+      "mtime": 1787312199832
+    },
+    "Forex Retest/Excalidraw/unknown/unknown_sma.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199832,
+      "mtime": 1795803691408
+    },
+    "Forex Retest/Excalidraw/unknown/unknown_triangle.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199833,
+      "mtime": 1795803723070
+    },
+    "Forex Retest/Images GBP USD": {
+      "isPinned": false,
+      "isHidden": false,
+      "sortOrder": "custom",
+      "customOrder": [
+        "gbpusd-1-mar-2024.png",
+        "gbpusd-30-nov-2024.png",
+        "GetImage (1).png",
+        "Pasted image 20250330190627.png"
+      ]
+    },
+    "Forex Retest/Images GBP USD/GetImage (1).png": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199833,
+      "mtime": 1787312199834
+    },
+    "Forex Retest/Images GBP USD/Pasted image 20250330190627.png": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199835,
+      "mtime": 1787312199835
+    },
+    "Forex Retest/Images GBP USD/gbpusd-1-mar-2024.png": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199834,
+      "mtime": 1787312199834
+    },
+    "Forex Retest/Images GBP USD/gbpusd-30-nov-2024.png": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199834,
+      "mtime": 1787312199835
+    },
+    "Forex Retest/Images NZD CAD": {
+      "isPinned": false,
+      "isHidden": false,
+      "sortOrder": "custom",
+      "customOrder": [
+        "Pasted Image 20250401131239_199.png",
+        "Pasted image 20250401215840.png"
+      ]
+    },
+    "Forex Retest/Images NZD CAD/Pasted Image 20250401131239_199.png": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199835,
+      "mtime": 1787312199836
+    },
+    "Forex Retest/Images NZD CAD/Pasted image 20250401215840.png": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199836,
+      "mtime": 1787312199836
+    },
+    "Forex Retest/Images USD JPY": {
+      "isPinned": false,
+      "isHidden": false,
+      "sortOrder": "custom",
+      "customOrder": [
+        "Pasted Image 20250322020407_658.png",
+        "Pasted Image 20250322030010_715.png",
+        "Pasted image 20250323150432.png",
+        "Pasted Image 20250323161523_926.png",
+        "Pasted image 20250323162719.png",
+        "Pasted image 20250323163058.png",
+        "Pasted Image 20250324000900_144.png",
+        "Pasted Image 20250324022538_259.png",
+        "usdjpy-5-jun-2024.png",
+        "usdjpy-27-feb-24.png",
+        "usdjpy-30-may-2024.png",
+        "usdjpy-31-jan-24.png"
+      ]
+    },
+    "Forex Retest/Images USD JPY/Pasted Image 20250322020407_658.png": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199837,
+      "mtime": 1787312199838
+    },
+    "Forex Retest/Images USD JPY/Pasted Image 20250322030010_715.png": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199838,
+      "mtime": 1787312199838
+    },
+    "Forex Retest/Images USD JPY/Pasted Image 20250323161523_926.png": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199839,
+      "mtime": 1787312199840
+    },
+    "Forex Retest/Images USD JPY/Pasted Image 20250324000900_144.png": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199840,
+      "mtime": 1787312199840
+    },
+    "Forex Retest/Images USD JPY/Pasted Image 20250324022538_259.png": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199840,
+      "mtime": 1787312199841
+    },
+    "Forex Retest/Images USD JPY/Pasted image 20250323150432.png": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199842,
+      "mtime": 1787312199842
+    },
+    "Forex Retest/Images USD JPY/Pasted image 20250323162719.png": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199842,
+      "mtime": 1787312199842
+    },
+    "Forex Retest/Images USD JPY/Pasted image 20250323163058.png": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199842,
+      "mtime": 1787312199843
+    },
+    "Forex Retest/Images USD JPY/usdjpy-27-feb-24.png": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199841,
+      "mtime": 1787312199842
+    },
+    "Forex Retest/Images USD JPY/usdjpy-30-may-2024.png": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199838,
+      "mtime": 1787312199839
+    },
+    "Forex Retest/Images USD JPY/usdjpy-31-jan-24.png": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199836,
+      "mtime": 1787312199837
+    },
+    "Forex Retest/Images USD JPY/usdjpy-5-jun-2024.png": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199839,
+      "mtime": 1787312199839
+    },
+    "Forex Retest/Patterns": {
+      "isPinned": false,
+      "isHidden": false,
+      "sortOrder": "custom",
+      "customOrder": [
+        "Flag",
+        "Rising_Wedge",
+        "RSI",
+        "SMA",
+        "Triangle",
+        "Volume"
+      ]
+    },
+    "Forex Retest/Patterns/Flag": {
+      "isPinned": false,
+      "isHidden": false,
+      "sortOrder": "custom",
+      "customOrder": [
+        "Flag Delayed.md",
+        "Ideal Flag.md"
+      ]
+    },
+    "Forex Retest/Patterns/Flag/Flag Delayed.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199843,
+      "mtime": 1787312199843
+    },
+    "Forex Retest/Patterns/Flag/Ideal Flag.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199843,
+      "mtime": 1787312199843
+    },
+    "Forex Retest/Patterns/RSI": {
+      "isPinned": false,
+      "isHidden": false,
+      "sortOrder": "custom",
+      "customOrder": [
+        "RSI 2 Mountains.md",
+        "RSI Outside Threshold.md",
+        "RSI Under Threshold.md"
+      ]
+    },
+    "Forex Retest/Patterns/RSI/RSI Outside Threshold.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199843,
+      "mtime": 1787312199843
+    },
+    "Forex Retest/Patterns/RSI/RSI 2 Mountains.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199843,
+      "mtime": 1795952684022
+    },
+    "Forex Retest/Patterns/RSI/RSI Under Threshold.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199843,
+      "mtime": 1787312199843
+    },
+    "Forex Retest/Patterns/Rising_Wedge": {
+      "isPinned": false,
+      "isHidden": false,
+      "sortOrder": "custom",
+      "customOrder": [
+        "Rising wedge Success.md"
+      ]
+    },
+    "Forex Retest/Patterns/Rising_Wedge/Rising wedge Success.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199843,
+      "mtime": 1787312199843
+    },
+    "Forex Retest/Patterns/SMA": {
+      "isPinned": false,
+      "isHidden": false,
+      "sortOrder": "custom",
+      "customOrder": [
+        "Diary SMA.md",
+        "SMA-50 Already Direction.md",
+        "SMA-50 fall and continue fall.md"
+      ]
+    },
+    "Forex Retest/Patterns/SMA/Diary SMA.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199843,
+      "mtime": 1787312199843
+    },
+    "Forex Retest/Patterns/SMA/SMA-50 Already Direction.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199844,
+      "mtime": 1787312199844
+    },
+    "Forex Retest/Patterns/SMA/SMA-50 fall and continue fall.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199844,
+      "mtime": 1787312199844
+    },
+    "Forex Retest/Patterns/Triangle": {
+      "isPinned": false,
+      "isHidden": false,
+      "sortOrder": "custom",
+      "customOrder": [
+        "Triangle.md"
+      ]
+    },
+    "Forex Retest/Patterns/Triangle/Triangle.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199844,
+      "mtime": 1787312199844
+    },
+    "Forex Retest/Patterns/Volume": {
+      "isPinned": false,
+      "isHidden": false,
+      "sortOrder": "custom",
+      "customOrder": [
+        "Institutional_volume.md"
+      ]
+    },
+    "Forex Retest/Patterns/Volume/Institutional_volume.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199844,
+      "mtime": 1787312199844
+    },
+    "Forex Retest/Trades GBP USD": {
+      "isPinned": false,
+      "isHidden": false,
+      "sortOrder": "custom",
+      "customOrder": [
+        "GBPUSD 3-11-24.md",
+        "GBPUSD 6-3-24.md",
+        "GBPUSD 10-4-24.md",
+        "GBPUSD 21-2-24.md"
+      ]
+    },
+    "Forex Retest/Trades GBP USD/GBPUSD 10-4-24.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199844,
+      "mtime": 1787312199844
+    },
+    "Forex Retest/Trades GBP USD/GBPUSD 21-2-24.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199844,
+      "mtime": 1787312199844
+    },
+    "Forex Retest/Trades GBP USD/GBPUSD 3-11-24.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199844,
+      "mtime": 1795803646471
+    },
+    "Forex Retest/Trades GBP USD/GBPUSD 6-3-24.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199844,
+      "mtime": 1795803667124
+    },
+    "Forex Retest/Trades NZD CAD": {
+      "isPinned": false,
+      "isHidden": false,
+      "sortOrder": "custom",
+      "customOrder": [
+        "NZDCAD 12-6-24.md"
+      ]
+    },
+    "Forex Retest/Trades NZD CAD/NZDCAD 12-6-24.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199844,
+      "mtime": 1787312199844
+    },
+    "Forex Retest/Trades USD JPY": {
+      "isPinned": false,
+      "isHidden": false,
+      "sortOrder": "custom",
+      "customOrder": [
+        "USDJPY 6-11-24.md"
+      ]
+    },
+    "Forex Retest/Trades USD JPY/USDJPY 6-11-24.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199844,
+      "mtime": 1787312199844
+    },
+    "Forex Retest/_templates": {
+      "isPinned": false,
+      "isHidden": false,
+      "sortOrder": "custom",
+      "customOrder": [
+        "Theories.md",
+        "Trade - {{date}}.md"
+      ]
+    },
+    "Forex Retest/_templates/Theories.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199845,
+      "mtime": 1787312199845
+    },
+    "Forex Retest/_templates/Trade - {{date}}.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1787312199845,
+      "mtime": 1787312199845
+    }
+  },
+  "showHidden": false,
+  "hidePatterns": [],
+  "newItemPlacement": "top",
+  "copyPlacement": "above",
+  "persistOrderOnCreateDelete": true,
+  "debugMode": false
+}
