@@ -26,7 +26,7 @@ It can be estimated that it could be of false down  ^Bvmvajzh
 ## Embedded Files
 ce33a554fbfcecab925d0a1ebedbf4874d56626e: [[Pasted Image 20250401131239_199.png]]
 
-da1f43c6e4cab943e6f18f9f67c9e87d17f98206: [[Pasted Image 20250413164425_328.png]]
+da1f43c6e4cab943e6f18f9f67c9e87d17f98206: [[usdjpy-27-feb-24.png]]
 
 %%
 ## Drawing

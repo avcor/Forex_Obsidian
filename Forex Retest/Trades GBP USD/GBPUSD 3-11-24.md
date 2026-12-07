@@ -1,4 +1,4 @@
-![[GetImage.png]]
+![[gbpusd-30-nov-2024.png]]
 
 Circle 1 – It is close to proper support with RSI under threshold, also It is under SMA –50  
 

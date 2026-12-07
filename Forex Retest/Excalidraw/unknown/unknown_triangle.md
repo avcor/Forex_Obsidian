@@ -18,7 +18,7 @@ Over here this triangle will continue down -
  ^lPUWLmTF
 
 ## Embedded Files
-d5c8a7a07c333bd7933b2eabddb52bce04317daf: [[Pasted Image 20250321014104_333.png]]
+d5c8a7a07c333bd7933b2eabddb52bce04317daf: [[usdjpy-31-jan-24.png]]
 
 %%
 ## Drawing

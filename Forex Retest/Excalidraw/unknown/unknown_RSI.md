@@ -17,9 +17,9 @@ Circle RSI formed double bottom at oversold
 Price reached bottom where there is no resistance, it was just nowhere. There was high chance that it will go in reversal. ^7rGZG3ss
 
 ## Embedded Files
-56380391cbfef74f17b1fdf8c4dc00ed86dcd5fc: [[Pasted Image 20250323000359_621.png]]
+56380391cbfef74f17b1fdf8c4dc00ed86dcd5fc: [[usdjpy-30-may-2024.png]]
 
-d8fa50237d48315d86bffac2ecfd1d89ebf0673d: [[Pasted Image 20250323152352_652.png]]
+d8fa50237d48315d86bffac2ecfd1d89ebf0673d: [[usdjpy-5-jun-2024.png]]
 
 %%
 ## Drawing
