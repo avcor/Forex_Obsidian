@@ -228,35 +228,13 @@
       "isHidden": false,
       "sortOrder": "custom",
       "customOrder": [
-        "Backtest Plan - RSI 2 Hills.md",
-        "Bot News Crawler.md",
-        "Experiment Log - RSI 2 Hills.md",
-        "Strategy Engine on News.md"
+        "Extra Notes.md",
+        "Guides",
+        "RSI 2 Hills",
+        "Forex Bot MOC.md",
+        "Extras",
+        "Meta"
       ]
-    },
-    "Forex Bot/Backtest Plan - RSI 2 Hills.md": {
-      "isPinned": false,
-      "isHidden": false,
-      "ctime": 1796636561045,
-      "mtime": 1796667180870
-    },
-    "Forex Bot/Bot News Crawler.md": {
-      "isPinned": false,
-      "isHidden": false,
-      "ctime": 1795003127530,
-      "mtime": 1795077273352
-    },
-    "Forex Bot/Strategy Engine on News.md": {
-      "isPinned": false,
-      "isHidden": false,
-      "ctime": 1795780209017,
-      "mtime": 1795954558792
-    },
-    "Forex Bot/Experiment Log - RSI 2 Hills.md": {
-      "isPinned": false,
-      "isHidden": false,
-      "ctime": 1796666027591,
-      "mtime": 1796666027592
     },
     "Forex Retest": {
       "isPinned": false,
@@ -708,6 +686,96 @@
       "isHidden": false,
       "ctime": 1787312199845,
       "mtime": 1787312199845
+    },
+    "Forex Bot/Extras": {
+      "isPinned": false,
+      "isHidden": false,
+      "customOrder": [
+        "Strategy Engine on News.md",
+        "Bot News Crawler.md"
+      ],
+      "sortOrder": "custom",
+      "ctime": 1796725689311,
+      "mtime": 1796725689311
+    },
+    "Forex Bot/Extras/Bot News Crawler.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1795003127530,
+      "mtime": 1795077273352
+    },
+    "Forex Bot/Extras/Strategy Engine on News.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1795780209017,
+      "mtime": 1795954558792
+    },
+    "Forex Bot/Forex Bot MOC.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1796733070702,
+      "mtime": 1796733584234
+    },
+    "Forex Bot/RSI 2 Hills": {
+      "isPinned": false,
+      "isHidden": false,
+      "customOrder": [
+        "Experiment Log - RSI 2 Hills.md",
+        "Backtest Plan - RSI 2 Hills.md"
+      ],
+      "sortOrder": "custom",
+      "ctime": 1796733574231,
+      "mtime": 1796733574231
+    },
+    "Forex Bot/Meta": {
+      "isPinned": false,
+      "isHidden": false,
+      "customOrder": [
+        "Backtest Plan - RSI 2 Hills - Meta.md"
+      ],
+      "sortOrder": "custom",
+      "ctime": 1796733574233,
+      "mtime": 1796733574233
+    },
+    "Forex Bot/Guides": {
+      "isPinned": false,
+      "isHidden": false,
+      "customOrder": [
+        "Honest Research Guide.md"
+      ],
+      "sortOrder": "custom",
+      "ctime": 1796733574234,
+      "mtime": 1796733574234
+    },
+    "Forex Bot/RSI 2 Hills/Backtest Plan - RSI 2 Hills.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1796733574286,
+      "mtime": 1796733574286
+    },
+    "Forex Bot/RSI 2 Hills/Experiment Log - RSI 2 Hills.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1796733574290,
+      "mtime": 1796733574290
+    },
+    "Forex Bot/Meta/Backtest Plan - RSI 2 Hills - Meta.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1796733574291,
+      "mtime": 1796733574291
+    },
+    "Forex Bot/Guides/Honest Research Guide.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1796733574292,
+      "mtime": 1796733574292
+    },
+    "Forex Bot/Extra Notes.md": {
+      "isPinned": false,
+      "isHidden": false,
+      "ctime": 1796892762724,
+      "mtime": 1796892762724
     }
   },
   "showHidden": false,
