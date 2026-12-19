@@ -114,7 +114,7 @@ Only run after the strategy passes [[Backtest Plan - RSI 2 Hills#7. Pass or fail
 forex-bot/
   configs/rsi_2hills.yaml          # strategy params + cost profile + slippage scenarios
   scripts/build_from_jforex_ticks.py  # Dukascopy ticks -> one 10 s CSV per year (exists)
-  src/forex_bot/data.py            # load, clean, resample (exists)
+  src/forex_bot/data.py            # load and check the yearly files, resample bid + ask (exists)
   src/forex_bot/indicators.py      # RSI (Wilder), ATR, SMA (exist); pivots (to do)
   src/forex_bot/detector.py        # hill + pattern state machine
   src/forex_bot/backtest.py        # bar-by-bar engine, 10 s fills, costs

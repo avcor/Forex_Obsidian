@@ -165,7 +165,7 @@ Only after a pass. [[Backtest Plan - RSI 2 Hills - Details#Account simulation|De
 | # | Step | Status |
 |---|---|---|
 | M0 | Freeze the v0 rules | ✅ 2026-12-07 |
-| M1 | Data: one loader for all years, resample to any timeframe | 🟡 Yearly files built; loader and bid/ask resample to do |
+| M1 | Data: one loader for all years, resample to any timeframe | ✅ 2026-12-19 |
 | M2 | Indicators, RSI checked against TradingView | 🟡 RSI/ATR/SMA done; pivots and the TradingView check to do (needs one RSI export from you) |
 | M3 | Pattern detector + blind charts for you to label | |
 | M4 | Backtester + trade log | |
