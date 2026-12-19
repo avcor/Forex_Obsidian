@@ -1,18 +1,4 @@
----
-type: guide
-up: "[[Forex Bot MOC]]"
-plan: "[[Backtest Plan - RSI 2 Hills]]"
-tags:
-  - bot
-  - backtest
-  - guide
-created: 2026-12-08
-updated: 2026-12-08
----
-> [!abstract] Why each research rule in [[Backtest Plan - RSI 2 Hills]] exists
-> How each rule protects the result, and what goes wrong without it. Runs are logged in [[Experiment Log - RSI 2 Hills]].
-
-> [!warning] Numbers marked *illustration* are made up to show the mechanism; they are not results.
+Numbers marked *illustration* are made up; they are not results.
 
 ## The one idea behind all of it
 A backtest doesn't fail because someone cheats. It fails because **every look at the data is a chance to fit to luck**, and our brains take that chance without asking. Twelve years of gold contain thousands of random wiggles. Look at them often enough, change the rules often enough, and some version of the rules will line up with the wiggles. It will look like an edge and it will vanish live.

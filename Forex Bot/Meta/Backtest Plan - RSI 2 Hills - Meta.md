@@ -1,20 +1,3 @@
----
-type: meta
-about: "[[Backtest Plan - RSI 2 Hills]]"
-up: "[[Forex Bot MOC]]"
-tags:
-  - bot
-  - backtest
-  - meta
-created: 2026-11-29
-updated: 2026-12-08
----
-> [!abstract] History of [[Backtest Plan - RSI 2 Hills]]
-> The plan holds only the **current** rules. This note holds **how we got there**: every decision with its date, and every answered question.
-> - Newest decisions go at the bottom, under their date
-> - A replaced decision is never deleted: it's struck through, with a link to what replaced it
-> - Each decision links to the part of the plan it changed
-
 ## Decisions
 
 ### 2026-11-29
@@ -31,7 +14,7 @@ updated: 2026-12-08
 - ~~v0 cost model = constant XM average spread; run flat-$ and price-scaled versions for old years~~ → replaced [[#2026-12-07]]: real spread at each fill
 
 ### 2026-12-07
-- **Spec v0 frozen** (M0); all open questions closed. → [[Backtest Plan - RSI 2 Hills#9. Build steps|§9]]
+- **Spec v0 frozen** (M0). → [[Backtest Plan - RSI 2 Hills#9. Build steps|§9]]
 - **Broker not decided** (Pepperstone is the front-runner because of its API). In this plan the broker is only a cost profile. → [[Backtest Plan - RSI 2 Hills#1. Scope|§1]]
 - **This plan only tests the strategy.** No trade placement, broker API, MT5, demo or live code. That's a separate plan, only after a Go at M7. → [[Backtest Plan - RSI 2 Hills#1. Scope|§1]]
 - Software runs on any OS, mostly Linux servers; no MetaTrader/Windows dependency. → [[Backtest Plan - RSI 2 Hills#1. Scope|§1]]
@@ -49,24 +32,9 @@ updated: 2026-12-08
 - ~~Optional Pine Script export to draw trades on TradingView~~ → dropped the same day, on your call. → [[Backtest Plan - RSI 2 Hills#5.3 Chart views|§5.3]]
 - **Decision history lives in this note**, not in the plan. The plan holds the current rules only.
 
-## Answered questions
+### 2026-12-18
+- **The plan holds only what's needed to run and judge the test.** Reasons, examples and build details moved to [[Backtest Plan - RSI 2 Hills - Details]]. No rule, number or pass criterion changed. → [[Backtest Plan - RSI 2 Hills]]
 
-### Q1. SMA-50 "exhausted (4 up or down)": which one?
-- **Asked:** options were (a) 4+ closes in a row above SMA-50, (b) SMA-50 sloping up for 4+ bars, (c) price ≥ N × ATR from SMA-50.
-- **Your answer:** SMA-50 exhausted is just a term, I use to represent the fall of the SMA in a up or down trend. For example when SMA goes down it does not go down like straight line, it falls then line go somewhat straight then it falls again then after price stabilises. I am counting how many straight line (price sideways). 4 up means SMA is up trend, and there are 4 sideways price movement. For first iteration I do not want it to be included, but we can add it later so that we can if it has impact or not.
-- **Follow-up (2026-12-07):** 4 steps up allows shorts: yes. A slight dip still counts as a step: yes.
-- **Result:** [[Backtest Plan - RSI 2 Hills#SMA-50 exhaustion filter|SMA-50 exhaustion filter]]
-
-### Q2. Mac + MT5
-- **Asked:** the official `MetaTrader5` Python package is Windows-only.
-- **Your answer:** We are not relying on MetaTrader or windows, thats an engineering thing. Our software should be able to run on any machine (mostly linux - servers are on this thats why).
-- **Result:** [[Backtest Plan - RSI 2 Hills#1. Scope|§1]]
-
-### Q3. Slippage: in or out?
-- **Answer:** in, as 4 scenarios. Pass at S2, positive at S3.
-- **Result:** [[Backtest Plan - RSI 2 Hills#4.1 Slippage scenarios|§4.1]]
-
-### Q4. Position size vs the $10 risk
-- **Asked:** 0.01 lot of 1 oz risks ~$13 on a 2026 M30 stop.
-- **Answer:** keep $10 for now, report skipped trades by year.
-- **Result:** [[Backtest Plan - RSI 2 Hills#8. Account simulation|§8]]
+### 2026-12-19
+- **M5 added to the development timeframes** (was "only if costs leave room"); it counts as one more try, about 29 in total. Spread is a much bigger share of an M5 trade in 2015–2021 than in 2026, so every timeframe is reported before and after costs: that shows whether a fail comes from the pattern or from the costs. Pass or fail still uses after costs. → [[Backtest Plan - RSI 2 Hills#6. Test design|§6]]
+- **Data is Dukascopy only**, one 10-second file per year. Days it doesn't have stay missing, on your call. → [[Backtest Plan - RSI 2 Hills - Details#Data notes|Data notes]]
