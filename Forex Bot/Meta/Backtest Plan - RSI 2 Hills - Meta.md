@@ -38,3 +38,7 @@
 ### 2026-12-19
 - **M5 added to the development timeframes** (was "only if costs leave room"); it counts as one more try, about 29 in total. Spread is a much bigger share of an M5 trade in 2015–2021 than in 2026, so every timeframe is reported before and after costs: that shows whether a fail comes from the pattern or from the costs. Pass or fail still uses after costs. → [[Backtest Plan - RSI 2 Hills#6. Test design|§6]]
 - **Data is Dukascopy only**, one 10-second file per year. Days it doesn't have stay missing, on your call. → [[Backtest Plan - RSI 2 Hills - Details#Data notes|Data notes]]
+
+### 2026-12-20
+- **Equal highs:** when neighbouring bars share the same high, the first one is the swing high, so a flat top gives one level, not several. Swing lows are the mirror. The plan didn't cover this case. → [[Backtest Plan - RSI 2 Hills#S/R filter|S/R filter]]
+- **Engineering guidelines** live in the code repo (`CLAUDE.md` and `CONTRIBUTING.md`). Commit titles are `[CU-<ClickUp ID>] - Name`, and each message carries the task link. → [[Backtest Plan - RSI 2 Hills#9. Build steps|§9]]

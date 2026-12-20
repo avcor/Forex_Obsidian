@@ -21,7 +21,7 @@ Within `entry_window` bars of Hill 2 ending, the first close with RSI ≤ `ob �
 
 ### S/R filter
 Tested **on and off**. Hill 2's high must be within `sr_tol` × ATR of a resistance level:
-- a swing high from the last `sr_lookback` bars, confirmed by `pivot_k` bars on each side, or
+- a swing high from the last `sr_lookback` bars, confirmed by `pivot_k` bars on each side (of equal highs, the first counts), or
 - the previous day's high (days roll at 22:00 UTC)
 
 ### SMA-50 exhaustion filter
@@ -166,7 +166,7 @@ Only after a pass. [[Backtest Plan - RSI 2 Hills - Details#Account simulation|De
 |---|---|---|
 | M0 | Freeze the v0 rules | ✅ 2026-12-07 |
 | M1 | Data: one loader for all years, resample to any timeframe | ✅ 2026-12-19 |
-| M2 | Indicators, RSI checked against TradingView | 🟡 RSI/ATR/SMA done; pivots and the TradingView check to do (needs one RSI export from you) |
+| M2 | Indicators, RSI checked against TradingView | ✅ 2026-12-21 |
 | M3 | Pattern detector + blind charts for you to label | |
 | M4 | Backtester + trade log | |
 | M5 | Development run: 4 timeframes + both baselines | |
