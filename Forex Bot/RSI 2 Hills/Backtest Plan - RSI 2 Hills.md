@@ -20,9 +20,11 @@ An unbroken run of closed bars with RSI > `ob` (70).
 From the bar that ended Hill 2 to `entry_window` bars after it, the first close with RSI ≤ `ob − entry_buf` (68) → **short at the next bar's open**. If RSI closes back above `ob` first, that is a third hill.
 
 ### S/R filter
-Tested **on and off**. Hill 2's high must be within `sr_tol` × ATR of a resistance level:
-- a swing high from the last `sr_lookback` bars, confirmed by `pivot_k` bars on each side (of equal highs, the first counts), or
-- the previous day's high (days roll at 22:00 UTC)
+Tested **on and off**. Checked on the signal bar, with only what was known when it closed. Hill 2's high must be within `sr_tol` × that bar's ATR of a resistance level, above or below it:
+- a swing high from the last `sr_lookback` bars, confirmed by `pivot_k` bars on each side by the signal bar, that formed before Hill 2 started (of equal highs, the first counts), or
+- the previous day's high (days roll at 22:00 UTC), even when Hill 2 made it
+
+A signal with no level near enough is rejected (`sr`). Switched off, every signal is kept and the level is still recorded.
 
 ### SMA-50 exhaustion filter
 **Off in v0.** Definition for later: [[Backtest Plan - RSI 2 Hills - Details#SMA-50 exhaustion filter|Details]].
