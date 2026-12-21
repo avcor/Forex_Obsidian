@@ -96,8 +96,11 @@ Charts check that the bot finds **your** pattern. Whether it makes money is deci
 Before any P&L is seen:
 1. Plot 30 random detections + 10 random rejected setups, from development data
 2. Each chart **ends at the entry bar**: no exit, no result, no later candles
-3. You label each one: pattern / not a pattern, and why if not
-4. Agree on **≥ 80%** → rules are frozen. Less → fix the definition and label a **new** random 30 + 10
+3. Each chart shows **every resistance and support** the bot knew at its last bar: the swing highs and lows of the last `sr_lookback` bars, each from the bar that confirmed it, and the previous day's high and low
+4. You check each chart in this order, both on the same chart:
+   1. **S/R:** are the resistance and support levels created properly?
+   2. **RSI 2 Hills:** pattern / not a pattern, and why if not
+5. Agree on **≥ 80%** → rules are frozen. Less → fix the definition and label a **new** random 30 + 10
 
 ### 5.2 Annotation record
 The bot records every setup, rejected ones included, and charts draw only that record. [[Backtest Plan - RSI 2 Hills - Details#What the bot records|Fields]]

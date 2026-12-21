@@ -84,7 +84,7 @@ This is exact, not an estimate: one-position-at-a-time and lot sizing (based on 
 **4. When a broker is chosen.** Measure its real slippage (a demo account logging requested vs filled prices) and pick the matching row. That needs trade placement, so it belongs to the separate execution plan, not this one
 
 ## What the bot records
-- For **every setup** (traded, rejected or skipped because a trade was open), the bot writes an **annotation record**: status and reason, Hill 1 and Hill 2 (start, end, peak RSI, peak price), trigger bar, the S/R level used (price, source pivot / previous-day high, and the bar where the pivot was confirmed), target, stop and stop type, entry (time, bid, ask), exit (time, price, reason, decided by 10 s data?, gap fill?), R at S0–S3, MAE/MFE
+- For **every setup** (traded, rejected or skipped because a trade was open), the bot writes an **annotation record**: status and reason, Hill 1 and Hill 2 (start, end, peak RSI, peak price), trigger bar, the S/R level used (price, source pivot / previous-day high, and the bar where the pivot was confirmed), every resistance and support known at the setup's last bar (for the S/R check of [[Backtest Plan - RSI 2 Hills#5.1 Blind labelling|§5.1]]), target, stop and stop type, entry (time, bid, ask), exit (time, price, reason, decided by 10 s data?, gap fill?), R at S0–S3, MAE/MFE
 - The renderer draws only these objects (shaded hills, lines, markers). New things the bot logs later (e.g. SMA-50 steps) get drawn without new chart logic
 - Indicator values are saved from the run, or calculated on the full history and then cut. Calculating RSI on just a window around the trade gives different values (Wilder warm-up)
 
