@@ -42,3 +42,8 @@
 ### 2026-12-20
 - **Equal highs:** when neighbouring bars share the same high, the first one is the swing high, so a flat top gives one level, not several. Swing lows are the mirror. The plan didn't cover this case. → [[Backtest Plan - RSI 2 Hills#S/R filter|S/R filter]]
 - **Engineering guidelines** live in the code repo (`CLAUDE.md` and `CONTRIBUTING.md`). Commit titles are `[CU-<ClickUp ID>] - Name`, and each message carries the task link. → [[Backtest Plan - RSI 2 Hills#9. Build steps|§9]]
+
+### 2026-12-21
+- **Counting bars for `max_gap` and `entry_window`:** a hill ends on the bar that closes back at or below 70, and both windows count from that bar. Hill 2 may start up to 20 bars after it (at most 20 bars between the hills), and the entry may be that bar or one of the 3 after it. Read from the earlier plan wording ("Hill 1 ends (RSI closes back ≤ 70), then Hill 2 starts within `max_gap` bars") and the config. → [[Backtest Plan - RSI 2 Hills#2-hill pattern|2-hill pattern]], [[Backtest Plan - RSI 2 Hills#Entry|Entry]]
+- **A hill can be used twice:** each hill pairs with the one before it, so after hills 1+2 give a signal, hills 2+3 can give another; one position at a time still applies. If hill 3 starts before hills 1+2 gave a signal, the signal belongs to hills 2+3. → [[Backtest Plan - RSI 2 Hills#2-hill pattern|2-hill pattern]]
+- **Cancelled patterns are recorded:** every pair of hills in a row is a setup with one outcome: signal, `max_gap`, `reset`, `entry_window` (no signal in time) or third hill (replaced by hills 2+3). When both `max_gap` and `reset` apply, it counts as `max_gap`. Each is stored at the bar where its outcome is known. → [[Backtest Plan - RSI 2 Hills#5.2 Annotation record|§5.2]]

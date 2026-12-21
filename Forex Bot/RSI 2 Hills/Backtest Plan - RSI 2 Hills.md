@@ -12,12 +12,12 @@ RSI(14) and ATR(14), both with Wilder smoothing. RSI must match TradingView.
 An unbroken run of closed bars with RSI > `ob` (70).
 
 ### 2-hill pattern
-- Hill 2 starts within `max_gap` bars of Hill 1 ending
+- A hill ends on the first close back at or below `ob`. Hill 2 starts within `max_gap` bars of the bar that ended Hill 1, so at most 20 bars lie between them
 - RSI must not close below `reset` (50) between them, or the pattern is cancelled
 - If a third hill forms, use the last two
 
 ### Entry
-Within `entry_window` bars of Hill 2 ending, the first close with RSI ≤ `ob − entry_buf` (68) → **short at the next bar's open**.
+From the bar that ended Hill 2 to `entry_window` bars after it, the first close with RSI ≤ `ob − entry_buf` (68) → **short at the next bar's open**. If RSI closes back above `ob` first, that is a third hill.
 
 ### S/R filter
 Tested **on and off**. Hill 2's high must be within `sr_tol` × ATR of a resistance level:
