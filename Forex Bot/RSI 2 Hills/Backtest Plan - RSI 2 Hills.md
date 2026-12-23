@@ -12,19 +12,24 @@ RSI(14) and ATR(14), both with Wilder smoothing. RSI must match TradingView.
 An unbroken run of closed bars with RSI > `ob` (70).
 
 ### 2-hill pattern
-- A hill ends on the first close back at or below `ob`. Hill 2 starts within `max_gap` bars of the bar that ended Hill 1, so at most 20 bars lie between them
+- A hill ends on the first close back at or below `ob`. Hill 2 starts within `max_gap` bars of the bar that ended Hill 1, so at most 24 bars lie between them
 - RSI must not close below `reset` (50) between them, or the pattern is cancelled
+- Both hills must peak at RSI ≥ `ob + peak_buf` (71; 29 for a long), or the pattern is rejected (`small_hill`)
 - If a third hill forms, use the last two
 
 ### Entry
 From the bar that ended Hill 2 to `entry_window` bars after it, the first close with RSI ≤ `ob − entry_buf` (68) → **short at the next bar's open**. If RSI closes back above `ob` first, that is a third hill.
 
 ### S/R filter
-Tested **on and off**. Checked on the signal bar, with only what was known when it closed. Hill 2's high must be within `sr_tol` × that bar's ATR of a resistance level, above or below it:
-- a swing high from the last `sr_lookback` bars, confirmed by `pivot_k` bars on each side by the signal bar, that formed before Hill 2 started (of equal highs, the first counts), or
-- the previous day's high (days roll at 22:00 UTC), even when Hill 2 made it
+Tested **on and off** (`sr.enabled` in the config). Checked on the signal bar, with only what was known when it closed.
 
-A signal with no level near enough is rejected (`sr`). Switched off, every signal is kept and the level is still recorded.
+1. **Levels:** resistance and support, each of them
+   - a swing high (low) from the last `sr_lookback` bars, confirmed by `pivot_k` bars on each side by the signal bar, that formed before Hill 2 started (of equal highs, the first counts), or
+   - the previous day's high (low); days roll at 22:00 UTC. Counts even when Hill 2 made it
+2. **Lines:** levels within `sr_merge` × that bar's ATR become one line at their average price, resistance and support together. The closest two merge first, until all lines are further apart than that
+3. **Check:** Hill 2's high must be within `sr_tol` × that bar's ATR of a line, above or below it. The line must have at least one resistance in it
+
+A signal with no line near enough is rejected (`sr`). Switched off, every signal is kept and the line is still recorded.
 
 ### SMA-50 exhaustion filter
 **Off in v0.** Definition for later: [[Backtest Plan - RSI 2 Hills - Details#SMA-50 exhaustion filter|Details]].
@@ -52,13 +57,15 @@ Exit at the close of bar `max_hold`.
 |---|---|---|
 | `rsi_len` | 14 | 9, 14, 21 |
 | `ob` / `os` | 70 / 30 | 65/35, 70/30, 75/25 |
-| `max_gap` | 20 bars | 10, 20, 40 |
+| `max_gap` | 24 bars | 12, 24, 48 |
 | `reset` | 50 | 40, 50, 60 |
+| `peak_buf` | 1 | 0, 1, 2 |
 | `entry_buf` | 2 | 0, 2, 5 |
 | `entry_window` | 3 bars | 1, 3, 5 |
 | `pivot_k` | 5 | 3, 5, 10 |
 | `sr_lookback` | 200 bars | 100, 200, 400 |
-| `sr_tol` | 0.5 ATR | 0.25, 0.5, 1.0 |
+| `sr_merge` | 1 ATR | 0.5, 1.0, 1.5 |
+| `sr_tol` | 1 ATR | 0.5, 1.0, 1.5 |
 | `min_tp_atr` | 0.5 | 0.5, 1.0 |
 | `min_sl_atr` | 0.3 | 0.3, 0.5 |
 | `sl_atr` | 0.5 | 0.25, 0.5, 1.0 |
@@ -96,7 +103,7 @@ Charts check that the bot finds **your** pattern. Whether it makes money is deci
 Before any P&L is seen:
 1. Plot 30 random detections + 10 random rejected setups, from development data
 2. Each chart **ends at the entry bar**: no exit, no result, no later candles
-3. Each chart shows **every resistance and support** the bot knew at its last bar: the swing highs and lows of the last `sr_lookback` bars, each from the bar that confirmed it, and the previous day's high and low
+3. Each chart shows **every resistance and support** the bot knew at its last bar: the swing highs and lows of the last `sr_lookback` bars, and the previous day's high and low, with the merged line each one is part of
 4. You check each chart in this order, both on the same chart:
    1. **S/R:** are the resistance and support levels created properly?
    2. **RSI 2 Hills:** pattern / not a pattern, and why if not
@@ -109,7 +116,7 @@ The bot records every setup, rejected ones included, and charts draw only that r
 One PNG per setup, plus an offline HTML trade browser. [[Backtest Plan - RSI 2 Hills - Details#Chart views|Details]]
 
 ### 5.4 Drawing rules
-Show the ask, start S/R lines at the bar that confirmed them, use UTC. [[Backtest Plan - RSI 2 Hills - Details#Drawing rules|Details]]
+Show the ask, make S/R lines solid only from the bar where all their levels were known, use UTC. [[Backtest Plan - RSI 2 Hills - Details#Drawing rules|Details]]
 
 ### 5.5 Trade review after P&L
 - Look at: a random 20, every same-bar stop/target case, every gap fill, the 10 best, the 10 worst, 10 random rejected setups
@@ -158,7 +165,7 @@ Why each rule exists: [[Honest Research Guide]].
 | 11–50 | 3.0 |
 | over 50 | stop and rethink the idea |
 
-   The plan already uses about 29 tries, so expect to need **t ≥ 3.0**
+   The plan already uses about 33 tries, so expect to need **t ≥ 3.0**
 4. Experiment on development data only. The holdout is run **once**
 5. Changes from blind charts are free; changes made after seeing P&L count as tries
 6. Never delete a failed run from the log
@@ -172,7 +179,7 @@ Only after a pass. [[Backtest Plan - RSI 2 Hills - Details#Account simulation|De
 | M0 | Freeze the v0 rules | ✅ 2026-12-07 |
 | M1 | Data: one loader for all years, resample to any timeframe | ✅ 2026-12-19 |
 | M2 | Indicators, RSI checked against TradingView | ✅ 2026-12-21 |
-| M3 | Pattern detector + blind charts for you to label | |
+| M3 | Pattern detector + blind charts for you to label | ✅ 2026-12-23 |
 | M4 | Backtester + trade log | |
 | M5 | Development run: 4 timeframes + both baselines | |
 | M6 | Parameter sweep + validation | |
